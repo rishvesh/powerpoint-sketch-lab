@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A dependency-free PowerPoint sketched-line geometry demonstrator and DrawingML coefficient calculator."
+    />
+    <title>PowerPoint Sketch Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">DrawingML experiment</p>
+          <h1>PowerPoint Sketch Lab</h1>
+        </div>
+        <p class="lede">
+          Reproduce PowerPoint’s seeded square geometry, then inspect cubic
+          coefficients from raw slide XML.
+        </p>
+      </header>
+
+      <section class="panel demo-panel" aria-labelledby="preview-title">
+        <div class="panel-heading">
+          <div>
+            <p class="step">01</p>
+            <h2 id="preview-title">Seeded square</h2>
+          </div>
+          <button id="randomize" class="quiet-button" type="button">
+            Random seed
+          </button>
+        </div>
+
+        <div class="controls">
+          <label>
+            <span>Seed</span>
+            <input
+              id="seed"
+              inputmode="numeric"
+              value="1219033472"
+              aria-describedby="seed-help"
+            />
+            <small id="seed-help">Unsigned 32-bit integer</small>
+          </label>
+
+          <label>
+            <span>Style</span>
+            <select id="style">
+              <option value="curved">Curved</option>
+              <option value="freehand" selected>Freehand</option>
+              <option value="scribble">Scribble</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Square size</span>
+            <input id="size" type="number" min="10" step="10000" value="4000000" />
+            <small>Local DrawingML units</small>
+          </label>
+        </div>
+
+        <p id="preview-error" class="error" role="alert" hidden></p>
+
+        <div class="preview-wrap">
+          <svg
+            id="preview"
+            role="img"
+            aria-label="Original square and generated sketched vector path"
+          >
+            <rect id="original-square" class="original" />
+            <path id="sketched-path" class="sketched" />
+          </svg>
+        </div>
+
+        <dl class="stats" aria-live="polite">
+          <div><dt>Seed</dt><dd id="stat-seed">—</dd></div>
+          <div><dt>Style</dt><dd id="stat-style">—</dd></div>
+          <div><dt>Cubics</dt><dd id="stat-cubics">—</dd></div>
+          <div><dt>Viewport</dt><dd id="stat-viewport">—</dd></div>
+        </dl>
+
+        <details class="path-details">
+          <summary>Generated SVG path</summary>
+          <pre id="path-output"></pre>
+        </details>
+      </section>
+
+      <section class="panel xml-panel" aria-labelledby="xml-title">
+        <div class="panel-heading">
+          <div>
+            <p class="step">02</p>
+            <h2 id="xml-title">XML coefficient calculator</h2>
+          </div>
+          <button id="sample-xml" class="quiet-button" type="button">
+            Insert sample
+          </button>
+        </div>
+
+        <p class="section-note">
+          Paste a complete slide, shape, custom geometry, or path fragment. The
+          parser uses local element names, so namespace prefixes may vary.
+        </p>
+
+        <label class="xml-input-label" for="xml-input">Raw PowerPoint XML</label>
+        <textarea
+          id="xml-input"
+          spellcheck="false"
+          placeholder="Paste DrawingML here…"
+        ></textarea>
+
+        <div class="xml-actions">
+          <button id="calculate" class="primary-button" type="button">
+            Calculate
+          </button>
+          <button id="load-preview" class="quiet-button" type="button" disabled>
+            Load metadata into preview
+          </button>
+        </div>
+
+        <p id="xml-error" class="error" role="alert" hidden></p>
+
+        <div id="xml-results" class="results" hidden>
+          <dl class="metadata">
+            <div><dt>Seed</dt><dd id="xml-seed">Not found</dd></div>
+            <div><dt>Style</dt><dd id="xml-style">Not found</dd></div>
+            <div><dt>Geometry</dt><dd id="xml-geometry">—</dd></div>
+            <div><dt>Path viewport</dt><dd id="xml-viewport">—</dd></div>
+          </dl>
+
+          <div class="coefficient-heading">
+            <h3>Power-basis coefficients</h3>
+            <p>P(t) = a·t³ + b·t² + c·t + d</p>
+          </div>
+          <div id="coefficient-list" class="coefficient-list"></div>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          Exact for straight and cubic Bézier source segments in PowerPoint for
+          Mac 16.111. Everything runs locally in this page.
+        </p>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
